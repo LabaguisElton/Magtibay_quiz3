@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
         :root {
-            --ink: #172033;
-            --muted: #687386;
-            --accent: #e85d75;
-            --accent-dark: #c7435b;
-            --panel: rgba(255, 255, 255, 0.92);
+            color-scheme: dark;
+            --ink: #f1f5f9;
+            --muted: #a0aec0;
+            --accent: #a78bfa;
+            --accent-bright: #c4b5fd;
+            --panel: #151a2b;
+            --border: rgba(167, 139, 250, 0.16);
         }
 
         * {
@@ -19,11 +21,13 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 48px 24px;
+            padding: 64px 24px;
             color: var(--ink);
-            font-family: "Trebuchet MS", Verdana, sans-serif;
-            background: #f8d9c5;
-            background: linear-gradient(135deg, #f8d9c5 0%, #f8f3df 48%, #cce8e5 100%);
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background:
+                radial-gradient(ellipse at 12% 8%, rgba(124, 92, 224, 0.16), transparent 36%),
+                radial-gradient(ellipse at 92% 84%, rgba(34, 211, 238, 0.08), transparent 34%),
+                #0b0e17;
         }
 
         .page {
@@ -36,14 +40,14 @@
             align-items: end;
             justify-content: space-between;
             gap: 24px;
-            margin-bottom: 34px;
+            margin-bottom: 36px;
         }
 
         .eyebrow {
             margin: 0 0 10px;
-            color: var(--accent-dark);
-            font-size: 0.78rem;
-            font-weight: bold;
+            color: var(--accent-bright);
+            font-size: 0.75rem;
+            font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
         }
@@ -52,30 +56,35 @@
             margin: 0;
             max-width: 600px;
             color: var(--ink);
-            font-family: Georgia, serif;
-            font-size: clamp(2.2rem, 6vw, 4.4rem);
-            line-height: 0.98;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 700;
+            letter-spacing: -0.055em;
+            line-height: 1;
         }
 
         .summary {
             flex: 0 0 auto;
+            min-width: 170px;
             padding: 16px 20px;
-            color: white;
-            background: var(--ink);
-            border-radius: 16px;
-            box-shadow: 8px 8px 0 rgba(23, 32, 51, 0.14);
+            color: var(--muted);
+            background: rgba(21, 26, 43, 0.82);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
             text-align: center;
         }
 
         .summary strong {
             display: block;
-            color: #ffd27d;
-            font-family: Georgia, serif;
+            margin-bottom: 2px;
+            color: var(--accent-bright);
             font-size: 2rem;
+            line-height: 1.1;
         }
 
         .summary span {
-            font-size: 0.78rem;
+            font-size: 0.72rem;
+            font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
@@ -89,50 +98,55 @@
         .card {
             position: relative;
             overflow: hidden;
-            min-height: 180px;
+            min-height: 190px;
             padding: 26px;
-            background: var(--panel);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 18px;
-            box-shadow: 0 14px 30px rgba(62, 53, 64, 0.12);
-            transition: transform 180ms ease, box-shadow 180ms ease;
+            background: linear-gradient(145deg, rgba(24, 29, 47, 0.98), rgba(17, 21, 35, 0.98));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
         }
 
         .card::after {
             position: absolute;
-            right: -28px;
-            bottom: -34px;
-            width: 110px;
-            height: 110px;
+            right: -38px;
+            bottom: -48px;
+            width: 140px;
+            height: 140px;
             content: "";
-            background: #ffd27d;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.17), transparent 68%);
             border-radius: 50%;
-            opacity: 0.55;
+            pointer-events: none;
         }
 
         .card:hover {
-            box-shadow: 0 18px 36px rgba(62, 53, 64, 0.18);
-            transform: translateY(-5px);
+            border-color: rgba(167, 139, 250, 0.42);
+            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.32);
+            transform: translateY(-4px);
         }
 
         .number {
             display: inline-grid;
-            width: 38px;
-            height: 38px;
-            margin-bottom: 24px;
+            width: 40px;
+            height: 40px;
+            margin-bottom: 22px;
             place-items: center;
-            color: white;
-            background: var(--accent);
-            border-radius: 50%;
-            font-weight: bold;
+            color: #e9e3ff;
+            background: rgba(167, 139, 250, 0.14);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
         }
 
         .card h2 {
             position: relative;
             z-index: 1;
-            margin: 0 0 10px;
-            font-family: Georgia, serif;
-            font-size: 1.55rem;
+            margin: 0 0 12px;
+            color: #f1f5f9;
+            font-size: 1.35rem;
+            font-weight: 650;
+            letter-spacing: -0.025em;
         }
 
         .card p {
@@ -140,19 +154,30 @@
             z-index: 1;
             margin: 0;
             color: var(--muted);
+            font-size: 0.95rem;
         }
 
         .empty {
             padding: 36px;
             background: var(--panel);
-            border-radius: 18px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
             color: var(--muted);
             text-align: center;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
         @media (max-width: 600px) {
             body {
-                padding: 28px 16px;
+                padding: 36px 16px;
             }
 
             .hero {
